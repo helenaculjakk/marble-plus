@@ -78,30 +78,25 @@
 
 
 /* ---------- 2. Hero: the welcome area at the very top ----------
-   Computer: words on the left, logo picture on the right.
-   Tablet and phone: logo picture on top, words centred below. */
+   Everything centred: small logo mark, two-line title,
+   one sentence, two buttons, and the university logo below. */
 .hero {
-  padding-top: clamp(40px, 7vw, 96px);
+  padding-top: clamp(40px, 7vw, 88px);
   padding-bottom: clamp(56px, 8vw, 104px);
+  text-align: center;
 }
 
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr);
-  align-items: center;
-  gap: 40px;
-}
-
-.hero-university {
-  height: 28px;
+/* The small logo above the title (no circle, just the mark) */
+.hero-mark {
+  height: clamp(56px, 7vw, 76px);
   width: auto;
-  margin: 0 0 28px;
+  margin: 0 auto 26px;
 }
 
 .hero h1 {
   /* Sized so that each of the two lines fits on one row */
-  font-size: clamp(26px, 8.2vw, 64px);
-  line-height: 1.06;
+  font-size: clamp(26px, 8.2vw, 80px);
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 /* The title is always exactly two rows:
@@ -109,44 +104,32 @@
 .hero h1 .line { display: block; white-space: nowrap; }
 .hero h1 .highlight { color: var(--mustard); }
 
-/* When the page opens, the hero parts rise in one after another */
-.hero-university, .hero h1, .hero-lead, .hero .button-row, .hero-picture {
-  animation: rise-in .9s var(--ease) both;
-}
-.hero h1           { animation-delay: .08s; }
-.hero-lead         { animation-delay: .18s; }
-.hero .button-row  { animation-delay: .28s; }
-.hero-picture      { animation-delay: .4s; }
-
 .hero-lead {
-  max-width: 560px;
-  margin: 22px 0 34px;
+  max-width: 600px;
+  margin: 22px auto 34px;
   font-size: clamp(19px, 2.4vw, 24px);
   line-height: 1.4;
   color: var(--text-muted);
 }
 
-.hero-picture {
-  position: relative;
-  width: min(380px, 100%);
-  aspect-ratio: 1;
-  margin: 0 auto;
-  border-radius: 50%;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-  display: grid;
-  place-items: center;
-}
-/* The logo floats gently up and down */
-.hero-picture img {
-  width: 62%;
-  margin-top: 6%;
-  animation: float 6s ease-in-out 1.4s infinite;
+/* Maastricht University logo, small and quiet under the buttons */
+.hero-university {
+  height: 26px;
+  width: auto;
+  margin: clamp(40px, 6vw, 64px) auto 0;
+  opacity: .85;
 }
 
-
-/* The hero buttons line up on the left, under the words */
-.hero .button-row { justify-content: flex-start; }
+/* When the page opens, the hero parts rise in one after another,
+   and the logo mark settles in with a small bounce */
+.hero h1, .hero-lead, .hero .button-row, .hero-university {
+  animation: rise-in .9s var(--ease) both;
+}
+.hero-mark         { animation: pop-in .8s var(--spring) both; }
+.hero h1           { animation-delay: .1s; }
+.hero-lead         { animation-delay: .2s; }
+.hero .button-row  { animation-delay: .3s; }
+.hero-university   { animation-delay: .45s; }
 
 
 /* ---------- 3. Articles ---------- */
@@ -310,18 +293,7 @@
    ========================================================== */
 
 /* Tablets and small laptops */
-/* Computer: the title shares the row with the logo, so it is a bit smaller */
-@media (min-width: 961px) {
-  .hero h1 { font-size: clamp(48px, 5.8vw, 64px); }
-}
-
 @media (max-width: 960px) {
-  /* Hero: logo picture moves above the title, everything centred */
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; text-align: center; }
-  .hero-picture { order: -1; width: 200px; }
-  .hero-university { margin-left: auto; margin-right: auto; }
-  .hero-lead { margin-left: auto; margin-right: auto; }
-  .hero .button-row { justify-content: center; }
   /* Steps become a vertical list with the line on the left */
   .steps {
     grid-template-columns: minmax(0, 1fr);
@@ -399,8 +371,7 @@
   .nav-links.is-open > *:nth-child(5) { transition-delay: .2s; }
   .nav-links .button { margin-top: 28px; min-height: 48px; font-size: 17px; }
 
-  .hero-university { height: 22px; margin-bottom: 18px; }
-  .hero-picture { width: 168px; }
+  .hero-university { height: 22px; }
   .hero .button-row { flex-direction: column; align-items: stretch; max-width: 340px; margin: 0 auto; }
 
   .footer-columns { grid-template-columns: 1fr 1fr; }
