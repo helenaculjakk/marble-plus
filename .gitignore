@@ -1,0 +1,16 @@
+# Files Git should never upload to GitHub.
+# Secrets and passwords
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*.json
+# Tool and editor settings that only belong on this computer
+.claude/
+.vscode/
+.idea/
+# Files your computer creates by itself
+.DS_Store
+Thumbs.db
+desktop.ini
