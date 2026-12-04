@@ -87,9 +87,9 @@
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr);
   align-items: center;
-  gap: 48px;
+  gap: 40px;
 }
 
 .hero-university {
@@ -99,11 +99,15 @@
 }
 
 .hero h1 {
-  font-size: clamp(42px, 6.4vw, 76px);
-  line-height: 1.04;
+  /* Sized so that each of the two lines fits on one row */
+  font-size: clamp(26px, 8.2vw, 64px);
+  line-height: 1.06;
   letter-spacing: -0.035em;
 }
-.hero h1 span { display: block; color: var(--mustard); } /* "made simple." on its own line */
+/* The title is always exactly two rows:
+   "Real student research," and "made simple." */
+.hero h1 .line { display: block; white-space: nowrap; }
+.hero h1 .highlight { color: var(--mustard); }
 
 /* When the page opens, the hero parts rise in one after another */
 .hero-university, .hero h1, .hero-lead, .hero .button-row, .hero-picture {
@@ -306,6 +310,11 @@
    ========================================================== */
 
 /* Tablets and small laptops */
+/* Computer: the title shares the row with the logo, so it is a bit smaller */
+@media (min-width: 961px) {
+  .hero h1 { font-size: clamp(48px, 5.8vw, 64px); }
+}
+
 @media (max-width: 960px) {
   /* Hero: logo picture moves above the title, everything centred */
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; text-align: center; }

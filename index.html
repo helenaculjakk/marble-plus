@@ -12,16 +12,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 
-  <!-- Styles, in this order: colours/fonts, basics, small pieces, page sections -->
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/sections.css">
+  <!-- Styles, in this order: colours/fonts, basics, small pieces, page sections.
+       The "?v=3" at the end makes browsers load the newest version.
+       After changing a CSS or JS file, raise the number (v=4, v=5...). -->
+  <link rel="stylesheet" href="css/theme.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/sections.css?v=3">
 
   <!-- Scripts ("defer" = run after the page has loaded) -->
-  <script src="js/menu.js" defer></script>
-  <script src="js/topics.js" defer></script>
-  <script src="js/animations.js" defer></script>
+  <script src="js/menu.js?v=3" defer></script>
+  <script src="js/topics.js?v=3" defer></script>
+  <script src="js/animations.js?v=3" defer></script>
 </head>
 <body>
 
@@ -55,7 +57,7 @@
       <!-- Left (or top on phones): the words and buttons -->
       <div class="hero-text">
         <img class="hero-university" src="img/um-logo.png" alt="Maastricht University">
-        <h1>Real student research, <span>made simple.</span></h1>
+        <h1><span class="line">Real student research,</span> <span class="line highlight">made simple.</span></h1>
         <p class="hero-lead">MaRBLe+ publishes research by Maastricht University students, rewritten in clear, everyday language so anyone can follow the science.</p>
         <div class="button-row">
           <a class="button" href="#articles">Read the latest articles</a>

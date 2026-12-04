@@ -56,6 +56,10 @@ the logo floats gently, and sections fade up as you scroll. If someone has
 turned off animations on their phone or computer, the site respects that
 and shows everything still.
 
+**After changing a CSS or JS file:** in `index.html`, raise the number
+after `?v=` on the `<link>` and `<script>` lines (for example `?v=3` to `?v=4`).
+That makes visitors' browsers load the new version instead of an old saved copy.
+
 **Change a colour:** open `css/theme.css` and change the colour code, for
 example `--navy: #3A4072;`.
 
