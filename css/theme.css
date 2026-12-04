@@ -1,0 +1,48 @@
+/* ==========================================================
+   THEME: the site's colours, fonts and sizes in one place.
+   Change a value here and it updates everywhere on the site.
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Brand colours (the MaRBLe+ colour scheme) --- */
+  --navy:          #3A4072;   /* main colour: headings, buttons */
+  --navy-dark:     #2C3059;   /* hover state, dark band */
+  --mustard:       #D09A2E;   /* accent: highlights, step rings */
+  --mustard-dark:  #826323;   /* footer background, small mustard text */
+  --green:         #486350;   /* second accent */
+
+  /* --- Backgrounds and text --- */
+  --page-bg:       #F2EEE3;   /* warm beige page background */
+  --section-alt:   #EAE4D5;   /* slightly deeper beige for every other section */
+  --surface:       #FBF9F4;   /* off-white for cards and buttons */
+  --line:          #DCD5C4;   /* thin dividing lines and borders */
+  --text:          #2D2D2A;   /* main text */
+  --text-muted:    #66645C;   /* secondary text */
+  --white:         #FFFFFF;
+
+  /* --- Topic label colours on the article cards --- */
+  --tag-mustard-bg: #F6E6C4;  --tag-mustard-text: #7A5A16;
+  --tag-green-bg:   #DCE7DF;  --tag-green-text:   #34503D;
+  --tag-navy-bg:    #DFE0EE;  --tag-navy-text:    #3A4072;
+
+  /* --- Fonts ---
+     Apple devices use their own "San Francisco" font.
+     Windows and Android fall back to Inter, which looks very similar. */
+  --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-logo: "Montserrat", var(--font-main);
+
+  /* --- Shapes and spacing --- */
+  --radius-card:  22px;     /* rounded corners on cards */
+  --radius-pill:  980px;    /* fully rounded buttons */
+  --page-width:   1080px;   /* max width of the content */
+  --gutter:       max(22px, env(safe-area-inset-left, 0px)); /* space at the screen edge */
+  --header-height: 56px;
+
+  /* --- Motion ---
+     --ease:   smooth slow-down, used for most movement
+     --spring: a tiny overshoot, used for taps and pop-ins */
+  --ease:   cubic-bezier(.25, .1, .25, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}

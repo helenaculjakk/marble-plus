@@ -1,0 +1,268 @@
+/* ==========================================================
+   COMPONENTS: small reusable pieces used across the page:
+   the logo word, buttons, topic filters, article cards,
+   and the animations (fade-ins, taps, pop-ins).
+   ========================================================== */
+
+
+/* ---------- Logo word "MaRBLe+" in three brand colours ---------- */
+.wordmark {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.wordmark .n { color: var(--navy); }
+.wordmark .y { color: var(--mustard); }
+.wordmark .g { color: var(--green); }
+
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;                 /* comfortable tap size */
+  padding: 11px 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s var(--ease), transform .35s var(--spring), box-shadow .2s var(--ease);
+}
+.button:hover  { background: var(--navy-dark); transform: translateY(-1px); }
+/* Tap / click: the button gently presses in, then springs back */
+.button:active { transform: scale(.95); transition-duration: .1s; }
+
+/* Outline version for the second choice */
+.button--secondary {
+  background: transparent;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+}
+.button--secondary:hover { background: rgba(58, 64, 114, .07); }
+
+/* White version, used on the dark navy band */
+.button--light { background: var(--surface); color: var(--navy); }
+.button--light:hover { background: var(--white); }
+
+.button--outline-light {
+  background: transparent;
+  color: var(--white);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
+}
+.button--outline-light:hover { background: rgba(255, 255, 255, .1); }
+
+/* Small button (used in the header) */
+.button--small {
+  min-height: 32px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+/* Text link with an arrow, Apple's "Learn more >" style */
+.text-link {
+  display: inline-block;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.text-link:hover { text-decoration: underline; text-decoration-color: var(--mustard); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.text-link:active { transform: scale(.96); }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+
+/* ---------- Topic filter buttons ---------- */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 36px auto 40px;
+  max-width: 860px;
+  padding: 0;
+  list-style: none;
+}
+
+.topic {
+  min-height: 36px;
+  padding: 7px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  flex-shrink: 0;                   /* never squeeze a topic button */
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background .25s var(--ease), color .25s var(--ease), transform .35s var(--spring);
+}
+.topic:hover { box-shadow: inset 0 0 0 1px var(--navy); }
+.topic:active { transform: scale(.92); transition-duration: .1s; }
+
+/* The topic that is currently chosen */
+.topic[aria-pressed="true"] {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: none;
+}
+
+
+/* ---------- Article cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform .45s var(--spring), box-shadow .35s var(--ease);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px var(--line), 0 22px 44px -22px rgba(44, 48, 89, .45);
+}
+/* Tap / click: the card presses in slightly */
+.card:active { transform: scale(.97); transition-duration: .12s; }
+
+/* The picture zooms in a little on hover */
+.card-image img { transition: transform .8s var(--ease); }
+.card:hover .card-image img { transform: scale(1.05); }
+
+/* Cards that appear after choosing a topic pop in */
+.card.pop-in { animation: pop-in .5s var(--spring) both; }
+
+.card[hidden] { display: none; }
+
+.card-image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+}
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The brain scan has a black background, so show it whole */
+.card-image--fit img { object-fit: contain; }
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px 26px;
+}
+
+.card-topic {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+.card-topic--mustard { background: var(--tag-mustard-bg); color: var(--tag-mustard-text); }
+.card-topic--green   { background: var(--tag-green-bg);   color: var(--tag-green-text); }
+.card-topic--navy    { background: var(--tag-navy-bg);    color: var(--tag-navy-text); }
+
+.card h3 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.card p {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Message shown when no article fits the chosen topic */
+.empty-message:not([hidden]) { animation: pop-in .5s var(--spring) both; }
+.empty-message {
+  padding: 48px 24px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 2px dashed var(--line);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+
+/* ---------- Fade-in when a section scrolls into view ----------
+   js/animations.js adds "is-waiting" to things below the screen,
+   then removes it when you scroll to them, so they fade up.
+   Things inside a "stagger" group arrive one after another:
+   each gets a small delay from its --i number (set by the script). */
+.reveal {
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.reveal.is-waiting {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Shared animations */
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.92) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* People who turned off animations on their device get none */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal.is-waiting { opacity: 1; transform: none; }
+}
+
+
+/* ---------- Phone sizes ---------- */
+@media (max-width: 760px) {
+  /* Topics become one row you can swipe sideways */
+  .topics {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    margin-block: 28px 28px;
+  }
+  .topics::-webkit-scrollbar { display: none; }
+
+  /* Cards stack one under another */
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}

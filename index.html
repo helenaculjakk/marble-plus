@@ -1,386 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MARBLE + home page mockup</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Hanken+Grotesk:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F2EEE3; --paper:#FBF9F4; --navy:#3A4072; --navy-deep:#2C3059;
-    --ink:#2D2D2A; --muted:#66645C; --mustard:#D09A2E; --mustard-deep:#826323;
-    --green:#486350; --line:#DCD5C4; --radius:18px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3,.brand{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--navy);letter-spacing:-.01em;margin:0}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MaRBLe+ | Student research, made simple</title>
+  <meta name="description" content="MaRBLe+ publishes research by Maastricht University students, rewritten in clear, everyday language.">
+  <link rel="icon" href="img/logo-head.png">
 
-  .mock-note{background:var(--navy-deep);color:#E8E6F2;font-size:13px;text-align:center;padding:8px 16px}
-  .mock-note b{color:#F3C76A}
+  <!-- Fonts: Inter for Windows/Android (Apple devices use their own font), Montserrat for the logo word -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 
-  /* Header */
-  header{position:sticky;top:0;z-index:20;background:rgba(242,238,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;font-weight:600}
-  .brand img{height:46px;width:auto}
-  .links{display:flex;align-items:center;gap:30px}
-  .links a{text-decoration:none;font-weight:600;font-size:16px}
-  .links a:not(.btn):hover{color:var(--navy)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:2px solid var(--ink);transition:transform .15s,background .15s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn.navy{background:var(--navy);border-color:var(--navy)}
-  .btn.ghost{background:transparent;color:var(--ink)}
-  .btn.light{background:#fff;color:var(--navy);border-color:#fff}
-  .btn.outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-  .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
-  .menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px}
+  <!-- Styles, in this order: colours/fonts, basics, small pieces, page sections.
+       The "?v=6" at the end makes browsers load the newest version.
+       After changing a CSS or JS file, raise the number (v=4, v=5...). -->
+  <link rel="stylesheet" href="css/theme.css?v=6">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/components.css?v=6">
+  <link rel="stylesheet" href="css/sections.css?v=6">
 
-  /* Hero */
-  .hero{padding:72px 0 64px}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-  .hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:600;margin:18px 0 20px}
-  .hero h1 em{font-style:normal;color:var(--mustard)}
-  .hero p.lead{font-size:20px;color:var(--muted);max-width:560px;margin:0 0 32px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-  .hero-art{position:relative;display:flex;justify-content:center}
-  .hero-art .disc{position:absolute;inset:6% 4%;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
-  .hero-art img{position:relative;width:min(300px,80%)}
-
-  /* Guidelines (beige) */
-  .guide-sec{padding:40px 0 24px}
-  .guide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .guide-sec h2{font-size:clamp(38px,5.4vw,64px);line-height:1.04;font-weight:600;color:var(--ink);letter-spacing:-.02em}
-  .guide-sec h2 span{color:var(--navy)}
-  .guide-copy{font-size:20px;margin:28px 0 0;color:var(--ink)}
-  .guide-copy p{margin:0 0 10px}
-  .guide-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .tlink{font-weight:700;font-size:18px;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--mustard);padding-bottom:2px}
-  .tlink:hover{color:var(--mustard-deep)}
-  .guide-art svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
-  /* Winding road */
-  .road-wrap{margin-top:72px}
-  .road-title{text-align:center;font-size:clamp(26px,3vw,34px);font-weight:600;margin-bottom:8px}
-  .road-sub{text-align:center;color:var(--muted);margin:0 0 24px}
-  .road{--cl:12%;--cr:88%;--b:26px;--R:90px;--G:180px;--y0:150px;position:relative;height:830px}
-  .seg{position:absolute;border:var(--b) solid var(--navy);box-sizing:border-box}
-  .seg.r{border-left:0;border-radius:0 calc(var(--R) + var(--b)/2) calc(var(--R) + var(--b)/2) 0;left:calc(var(--cl) + var(--R));right:calc(100% - var(--cr) - var(--b)/2);height:calc(var(--G) + var(--b))}
-  .seg.l{border-right:0;border-radius:calc(var(--R) + var(--b)/2) 0 0 calc(var(--R) + var(--b)/2);left:calc(var(--cl) - var(--b)/2);right:calc(100% - var(--cr) + var(--R));height:calc(var(--G) + var(--b))}
-  .stub{position:absolute;height:var(--b);background:var(--navy);left:var(--cl);width:calc(var(--R) + 2px)}
-  .stop{position:absolute;width:128px;height:128px;border-radius:50%;background:var(--paper);border:12px solid var(--mustard);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px -12px rgba(44,48,89,.5);z-index:2}
-  .stop.g{border-color:var(--green)}
-  .stop small{font-family:"Hanken Grotesk";font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--navy);line-height:1}
-  .stop b{font-family:"Hanken Grotesk";font-weight:700;font-size:44px;color:var(--navy);line-height:1}
-  .stxt{position:absolute;display:flex;flex-direction:column;justify-content:center}
-  .stxt h3{font-size:21px;margin-bottom:4px}
-  .stxt p{margin:0;color:var(--muted);font-size:15.5px;max-width:420px}
-  .stxt.right{text-align:right;align-items:flex-end}
-  .road-m{display:none}
-
-  /* Articles */
-  .section{padding:88px 0 40px}
-  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-  .section-head h2{font-size:clamp(30px,4vw,42px);font-weight:600}
-  .section-head p{margin:6px 0 0;color:var(--muted)}
-  .section-head.center{justify-content:center;text-align:center}
-  .topics-sec{padding-top:24px}
-  .topic{text-decoration:none;display:inline-block}
-  .topics-title{text-align:center;font-size:clamp(36px,5vw,56px);font-weight:600;margin-bottom:14px}
-  .topics-sub{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:560px}
-  .topics{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:56px}
-  .topic{font:inherit;font-size:16px;font-weight:600;padding:12px 26px;border-radius:8px;border:2px solid #CFC6AF;background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
-  .topic:hover{border-color:var(--navy)}
-  .topic.active{background:var(--navy);border-color:var(--navy);color:#fff}
-  .card.hide{display:none}
-  .empty{display:none;text-align:center;color:var(--muted);padding:32px;border:2px dashed var(--line);border-radius:var(--radius)}
-  .chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;color:var(--ink)}
-  .chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:20px}
-  .card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(44,48,89,.35)}
-  .card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-  .cover{aspect-ratio:4/3;overflow:hidden;background:#111}
-  .cover img,.cover svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-  .card:hover .cover img,.card:hover .cover svg{transform:scale(1.04)}
-  .cover.ptsd img{object-fit:contain;background:#000}
-  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-  .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:10px}
-  .tag.t1{background:#F6E6C4;color:#7A5A16}
-  .tag.t2{background:#DCE7DF;color:#34503D}
-  .tag.t3{background:#DFE0EE;color:var(--navy)}
-  .card h3{font-size:18px;line-height:1.25;font-weight:600;margin-bottom:8px}
-  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .meta{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
-  .avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none}
-  .meta b{color:var(--ink);font-weight:700}
-  .ph{font-style:italic}
-  .more{display:flex;justify-content:center;margin-top:44px}
-
-  /* Instagram */
-  .insta{padding:72px 0 88px}
-  .insta-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;border-top:1px solid var(--line);padding-top:72px}
-  .insta h2{font-size:clamp(28px,3.6vw,38px);font-weight:600;margin-bottom:10px}
-  .insta p{color:var(--muted);margin:0 0 24px}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .tile{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:"Hanken Grotesk";font-weight:600;font-size:14px;text-align:center;padding:10px}
-
-  /* Footer */
-  footer{background:var(--mustard-deep);color:#FBF3E2;padding:56px 0 28px}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-  footer .brand{color:#fff;font-size:30px}
-  footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3DDAA}
-  footer ul{list-style:none;margin:0;padding:0}
-  footer li{margin:6px 0}
-  footer a{text-decoration:none}
-  footer a:hover{text-decoration:underline}
-  .socials{display:flex;gap:14px;margin-top:18px}
-  .socials svg{width:22px;height:22px;fill:#fff}
-  .foot-bottom{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#F3DDAA}
-
-  @media (max-width:900px){
-    .links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;gap:18px;border-bottom:1px solid var(--line)}
-    .links.open{display:flex}
-    .menu-btn{display:block}
-    .hero{padding:44px 0 48px}
-    .hero-grid{grid-template-columns:1fr;gap:28px}
-    .hero-art{order:-1}
-    .hero-art img{width:170px}
-    .hero-art .disc{inset:auto;width:190px;height:190px;left:50%;top:4px;transform:translateX(-50%)}
-    .guide-grid{grid-template-columns:1fr;gap:24px}
-    .guide-art svg{max-width:260px}
-    .road{display:none}
-    .road-wrap{margin-top:48px}
-    .road-m{display:block;list-style:none;margin:0;padding:0;position:relative}
-    .road-m:before{content:"";position:absolute;left:39px;top:30px;bottom:30px;width:18px;border-radius:9px;background:var(--navy)}
-    .road-m li{position:relative;display:flex;gap:18px;align-items:center;padding:12px 0}
-    .road-m .stop{position:relative;transform:none;width:96px;height:96px;border-width:9px;flex:none}
-    .road-m .stop small{font-size:12px}
-    .road-m .stop b{font-size:32px}
-    .road-m h3{font-size:19px;margin-bottom:2px}
-    .road-m p{margin:0;color:var(--muted);font-size:15px}
-    .topic{padding:10px 16px;font-size:15px}
-    .topics{gap:8px}
-    .section{padding:64px 0 24px}
-    .insta-box{grid-template-columns:1fr;gap:28px;padding-top:56px}
-    .grid4{grid-template-columns:repeat(2,1fr)}
-    .foot{grid-template-columns:1fr 1fr}
-    .foot>div:first-child{grid-column:1/-1}
-  }
-  @media (max-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{border-radius:12px}.card-body{padding:10px}.card .tag{display:none}.card h3{font-size:13.5px;margin:0}.card p{display:none}}
-  .um-logo{height:32px;width:auto;margin:0 0 28px}
-  @media (max-width:900px){.um-logo{height:26px;margin-bottom:20px}}
-  .wm{font-family:"Montserrat","Hanken Grotesk",sans-serif;font-weight:700;letter-spacing:.01em}
-  .wm i{font-style:normal}.wm .n{color:var(--navy)}.wm .y{color:var(--mustard)}.wm .g{color:var(--green)}
-</style>
+  <!-- Scripts ("defer" = run after the page has loaded) -->
+  <script src="js/menu.js?v=6" defer></script>
+  <script src="js/topics.js?v=6" defer></script>
+  <script src="js/animations.js?v=6" defer></script>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top"><img src="img/logo-head.png" alt=""><span class="wm"><i class="n">M</i><i class="y">a</i><i class="g">R</i><i class="n">B</i><i class="y">L</i><i class="g">e</i><i class="n">+</i></span></a>
-    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('links').classList.toggle('open')"><span></span><span></span><span></span></button>
-    <nav class="links" id="links">
+<!-- ======================= 1. HEADER ======================= -->
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="MaRBLe+ home">
+      <img src="img/logo-head.png" alt="">
+      <span class="wordmark"><span class="n">M</span><span class="y">a</span><span class="g">R</span><span class="n">B</span><span class="y">L</span><span class="g">e</span><span class="n">+</span></span>
+    </a>
+
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links">
       <a href="#articles">Articles</a>
-      <a href="#guidelines">Guidelines</a>
-      <a href="#about">About</a>
+      <a href="#how-to-publish">How to publish</a>
+      <a href="#write">About</a>
       <a href="#contact">Contact</a>
-      <a class="btn" href="#guidelines">Submit an article</a>
+      <a class="button button--small" href="#write">Submit an article</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" id="about">
-    <div class="wrap"><img class="um-logo" src="img/um-logo.png" alt="Maastricht University"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Maastricht University student science journal</span>
-        <h1>Real student research, <em>made simple.</em></h1>
-        <p class="lead">MaRBLe+ publishes research by Maastricht University students, rewritten in clear, everyday language so anyone can follow the science.</p>
-        <div class="cta-row">
-          <a class="btn navy" href="#articles">Read the latest articles</a>
-          <a class="btn ghost" href="#guidelines">How to submit</a>
-        </div>
+
+  <!-- ======================= 2. HERO ======================= -->
+  <section class="hero">
+    <div class="container">
+      <!-- One row above the title: small MaRBLe+ logo | Maastricht University logo -->
+      <div class="hero-logos">
+        <img class="hero-mark" src="img/logo-head.png" alt="MaRBLe+ logo">
+        <span class="hero-logos-divider" aria-hidden="true"></span>
+        <img class="hero-university" src="img/um-logo.png" alt="Maastricht University">
       </div>
-      <div class="hero-art">
-        <div class="disc"></div>
-        <img src="img/logo.png" alt="">
+      <h1><span class="line">Real student research,</span> <span class="line highlight">made simple.</span></h1>
+      <p class="hero-lead"><span class="wordmark"><span class="n">M</span><span class="y">a</span><span class="g">R</span><span class="n">B</span><span class="y">L</span><span class="g">e</span><span class="n">+</span></span> publishes research by Maastricht University students, rewritten in clear, everyday language so anyone can follow the science.</p>
+      <div class="button-row">
+        <a class="button" href="#articles">Read the latest articles</a>
+        <a class="button button--secondary" href="#how-to-publish">How to submit</a>
       </div>
     </div>
   </section>
 
-  <section id="guidelines" class="guide-sec">
-    <div class="wrap">
-      <div class="guide-grid">
-        <div>
-          <h2>Turn your research into something <span>everyone can read.</span></h2>
-          <div class="guide-copy">
-            <p>Participated in MaRBLe, or another research project?</p>
-            <p>Share it with us!</p>
-          </div>
-          <div class="guide-links">
-            <a class="btn navy" href="#guidelines">Read our guidelines</a>
-            <a class="btn ghost" href="#guidelines">Submit an article</a>
-          </div>
-        </div>
-        <div class="guide-art"><svg viewBox="0 0 420 380" role="img" aria-label="Illustration of an open journal with a molecule diagram">
-  <ellipse cx="215" cy="352" rx="170" ry="14" fill="#E2DBC9"/>
-  <path d="M70 60 h40 v270 h-40 a22 22 0 0 1 0-44z" fill="#D9D4CA"/>
-  <rect x="70" y="40" width="40" height="270" rx="20" fill="#ECE9E3"/>
-  <rect x="100" y="58" width="270" height="282" fill="#D3CEC4"/>
-  <rect x="92" y="50" width="270" height="282" fill="#FBF9F4"/>
-  <circle cx="81" cy="318" r="22" fill="#CFC9BE"/>
-  <rect x="118" y="74" width="218" height="150" rx="4" fill="#E6E3EF"/>
-  <g stroke="#3A4072" stroke-width="5" stroke-linecap="round">
-    <line x1="132" y1="190" x2="186" y2="128"/><line x1="150" y1="210" x2="210" y2="148"/>
-    <line x1="160" y1="140" x2="200" y2="192"/><line x1="186" y1="128" x2="210" y2="148"/>
-    <line x1="140" y1="170" x2="196" y2="170"/>
-    <polyline points="250,100 280,90 306,104 306,134 280,148 252,136 250,100" fill="none"/>
-    <line x1="306" y1="134" x2="330" y2="148"/><line x1="252" y1="136" x2="232" y2="168"/>
-    <line x1="232" y1="168" x2="262" y2="196"/><line x1="262" y1="196" x2="296" y2="186"/>
-  </g>
-  <g>
-    <circle cx="186" cy="128" r="11" fill="#D09A2E"/><circle cx="210" cy="148" r="10" fill="#2C3059"/>
-    <circle cx="160" cy="140" r="9" fill="#7D9CC9"/><circle cx="132" cy="190" r="9" fill="#D09A2E"/>
-    <circle cx="150" cy="210" r="10" fill="#486350"/><circle cx="200" cy="192" r="9" fill="#7D9CC9"/>
-    <circle cx="196" cy="170" r="8" fill="#A58BC2"/><circle cx="140" cy="170" r="8" fill="#2C3059"/>
-    <circle cx="250" cy="100" r="10" fill="#7D9CC9"/><circle cx="280" cy="90" r="10" fill="#A58BC2"/>
-    <circle cx="306" cy="104" r="10" fill="#7D9CC9"/><circle cx="306" cy="134" r="11" fill="#2C3059"/>
-    <circle cx="280" cy="148" r="10" fill="#7D9CC9"/><circle cx="252" cy="136" r="10" fill="#D09A2E"/>
-    <circle cx="330" cy="148" r="9" fill="#D09A2E"/><circle cx="232" cy="168" r="10" fill="#486350"/>
-    <circle cx="262" cy="196" r="10" fill="#A58BC2"/><circle cx="296" cy="186" r="10" fill="#D09A2E"/>
-  </g>
-  <g fill="#CFCABF">
-    <rect x="118" y="244" width="64" height="6" rx="3"/><rect x="190" y="244" width="70" height="6" rx="3"/><rect x="268" y="244" width="68" height="6" rx="3"/>
-    <rect x="118" y="260" width="120" height="6" rx="3"/><rect x="246" y="260" width="90" height="6" rx="3"/>
-    <rect x="118" y="276" width="40" height="6" rx="3"/><rect x="166" y="276" width="110" height="6" rx="3"/><rect x="284" y="276" width="52" height="6" rx="3"/>
-    <rect x="118" y="292" width="150" height="6" rx="3"/><rect x="276" y="292" width="60" height="6" rx="3"/>
-    <rect x="118" y="308" width="80" height="6" rx="3"/><rect x="206" y="308" width="56" height="6" rx="3"/>
-  </g>
-</svg>
-</div>
+  <!-- ======================= 3. ARTICLES ======================= -->
+  <section class="section section--alt" id="articles">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Recent articles</h2>
+        <p class="section-intro">The latest work from our student authors. Pick a topic to narrow it down.</p>
       </div>
-      <div class="road-wrap">
-        <h2 class="road-title">How to get published</h2>
-        <p class="road-sub">From research project to published article in five steps.</p>
-        <div class="road" aria-hidden="false">
-          <div class="stub" style="top:calc(150px - var(--b)/2)"></div>
-          <div class="seg r" style="top:calc(150px - var(--b)/2)"></div>
-          <div class="seg l" style="top:calc(330px - var(--b)/2)"></div>
-          <div class="seg r" style="top:calc(510px - var(--b)/2)"></div>
-          <div class="stub" style="top:calc(690px - var(--b)/2)"></div>
-          <div class="stop" style="left:var(--cl);top:150px"><small>STEP</small><b>1</b></div>
-          <div class="stop g" style="left:var(--cr);top:240px"><small>STEP</small><b>2</b></div>
-          <div class="stop" style="left:var(--cl);top:420px"><small>STEP</small><b>3</b></div>
-          <div class="stop g" style="left:var(--cr);top:600px"><small>STEP</small><b>4</b></div>
-          <div class="stop" style="left:var(--cl);top:690px"><small>STEP</small><b>5</b></div>
-          <div class="stxt " style="top:10px;height:100px;justify-content:flex-end;left:calc(var(--cl) + 84px);right:30%"><h3>Read the guidelines</h3><p>Check the length, structure, tone and image rules for a lay-audience&nbsp;article.</p></div>
-          <div class="stxt right" style="top:calc(150px + var(--b)/2 + 6px);height:calc(var(--G) - var(--b) - 12px);left:calc(var(--cl) + var(--R) + 24px);right:calc(100% - var(--cr) + 92px)"><h3>Pick your story</h3><p>Choose the one finding from your research that non-experts will find most interesting.</p></div>
-          <div class="stxt " style="top:calc(330px + var(--b)/2 + 6px);height:calc(var(--G) - var(--b) - 12px);left:calc(var(--cl) + 92px);right:calc(100% - var(--cr) + var(--R) + 24px)"><h3>Write it for everyone</h3><p>Explain your question, method and results without jargon, and add a short summary.</p></div>
-          <div class="stxt right" style="top:calc(510px + var(--b)/2 + 6px);height:calc(var(--G) - var(--b) - 12px);left:calc(var(--cl) + var(--R) + 24px);right:calc(100% - var(--cr) + 92px)"><h3>Submit your article</h3><p>Send your draft and a cover image through the submission form.</p></div>
-          <div class="stxt " style="top:726px;left:calc(var(--cl) + 84px);right:30%;justify-content:flex-start"><h3>Get feedback and publish</h3><p>Our editors review it with you, then it goes live on MaRBLe+.</p></div>
-        </div>
-        <ol class="road-m">
-          <li><div class="stop"><small>STEP</small><b>1</b></div><div><h3>Read the guidelines</h3><p>Check the length, structure, tone and image rules for a lay-audience&nbsp;article.</p></div></li>
-          <li><div class="stop g"><small>STEP</small><b>2</b></div><div><h3>Pick your story</h3><p>Choose the one finding from your research that non-experts will find most interesting.</p></div></li>
-          <li><div class="stop"><small>STEP</small><b>3</b></div><div><h3>Write it for everyone</h3><p>Explain your question, method and results without jargon, and add a short summary.</p></div></li>
-          <li><div class="stop g"><small>STEP</small><b>4</b></div><div><h3>Submit your article</h3><p>Send your draft and a cover image through the submission form.</p></div></li>
-          <li><div class="stop"><small>STEP</small><b>5</b></div><div><h3>Get feedback and publish</h3><p>Our editors review it with you, then it goes live on MaRBLe+.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="articles">
-    <div class="wrap">
-      <div class="section-head center">
-        <div>
-          <h2>Check our recent articles</h2>
-          <p>The latest work from our student authors.</p>
-        </div>
+      <!-- Topic buttons. data-topic must match the names used in the cards below. -->
+      <div class="topics" role="group" aria-label="Filter articles by topic">
+        <button class="topic" data-topic="all" aria-pressed="true">All</button>
+        <button class="topic" data-topic="Neuroscience" aria-pressed="false">Neuroscience</button>
+        <button class="topic" data-topic="Psychology" aria-pressed="false">Psychology</button>
+        <button class="topic" data-topic="Mental health" aria-pressed="false">Mental health</button>
+        <button class="topic" data-topic="Learning and memory" aria-pressed="false">Learning and memory</button>
+        <button class="topic" data-topic="Sleep" aria-pressed="false">Sleep</button>
+        <button class="topic" data-topic="Stress and emotions" aria-pressed="false">Stress and emotions</button>
+        <button class="topic" data-topic="Brain imaging" aria-pressed="false">Brain imaging</button>
+        <button class="topic" data-topic="Pain and the body" aria-pressed="false">Pain and the body</button>
+        <button class="topic" data-topic="Social behaviour" aria-pressed="false">Social behaviour</button>
+        <button class="topic" data-topic="Child development" aria-pressed="false">Child development</button>
+        <button class="topic" data-topic="Health and medicine" aria-pressed="false">Health and medicine</button>
+        <button class="topic" data-topic="Decision-making" aria-pressed="false">Decision-making</button>
+        <button class="topic" data-topic="Genetics and evolution" aria-pressed="false">Genetics and evolution</button>
+        <button class="topic" data-topic="Interviews" aria-pressed="false">Interviews</button>
+        <button class="topic" data-topic="Basics" aria-pressed="false">Basics</button>
       </div>
-      <div class="cards">
-        <a class="card" data-topics="Psychology|Pain and the body|Decision-making" href="#articles">
-          <div class="cover"><img src="img/pain-controllability.jpg" alt="Illustration of a human body surrounded by different pain treatments"></div>
-          <div class="card-body">
-            <span class="tag t1">Psychology</span>
+
+      <!-- Article cards. To add an article, copy one <a class="card"> block and change it. -->
+      <div class="cards stagger">
+        <a class="card" href="#articles" data-topics="Psychology|Pain and the body|Decision-making">
+          <div class="card-image"><img src="img/pain-controllability.jpg" alt="Illustration of a human body surrounded by different pain treatments" loading="lazy"></div>
+          <div class="card-text">
+            <span class="card-topic card-topic--mustard">Psychology</span>
             <h3>What is pain controllability, and how does it affect our biases?</h3>
             <p>How feeling in control of pain shapes the way we judge the world.</p>
           </div>
         </a>
 
-        <a class="card" data-topics="Mental health|Psychology|Social behaviour" href="#articles">
-          <div class="cover"><img src="img/social-anxiety.jpg" alt="Illustration of a person hugging their knees surrounded by shadowy figures"></div>
-          <div class="card-body">
-            <span class="tag t2">Mental health</span>
+        <a class="card" href="#articles" data-topics="Mental health|Psychology|Social behaviour">
+          <div class="card-image"><img src="img/social-anxiety.jpg" alt="Illustration of a person hugging their knees surrounded by shadowy figures" loading="lazy"></div>
+          <div class="card-text">
+            <span class="card-topic card-topic--green">Mental health</span>
             <h3>Understanding social anxiety</h3>
             <p>Why social situations feel so scary for some people, and what helps.</p>
           </div>
         </a>
 
-        <a class="card" data-topics="Neuroscience|Mental health|Brain imaging|Stress and emotions" href="#articles">
-          <div class="cover ptsd"><img src="img/ptsd.jpg" alt="Brain scan with highlighted areas of activity"></div>
-          <div class="card-body">
-            <span class="tag t3">Neuroscience</span>
+        <a class="card" href="#articles" data-topics="Neuroscience|Mental health|Brain imaging|Stress and emotions">
+          <div class="card-image card-image--fit"><img src="img/ptsd.jpg" alt="Brain scan with highlighted areas of activity" loading="lazy"></div>
+          <div class="card-text">
+            <span class="card-topic card-topic--navy">Neuroscience</span>
             <h3>Underlying mechanisms of PTSD</h3>
             <p>What changes in the brain after trauma, and why memories stay so vivid.</p>
           </div>
         </a>
       </div>
-      <div class="more"><a class="btn" href="#articles">See all articles &rarr;</a></div>
+
+      <p class="empty-message" hidden>No articles on this topic yet. New ones are on the way.</p>
+
+      <div class="articles-more">
+        <a class="text-link" href="#articles">See all articles &rsaquo;</a>
+      </div>
     </div>
   </section>
 
-  <section class="section topics-sec" id="topics-sec">
-    <div class="wrap">
-      <h2 class="topics-title">What you can read about</h2>
-      <p class="topics-sub">From sleep to stress: pick a topic to see every article about it.</p>
-      <div class="topics" id="topics">
-          <a class="topic active" href="#topics-sec">All articles</a>
-          <a class="topic" href="#topics-sec">Neuroscience</a>
-          <a class="topic" href="#topics-sec">Psychology</a>
-          <a class="topic" href="#topics-sec">Mental health</a>
-          <a class="topic" href="#topics-sec">Learning and memory</a>
-          <a class="topic" href="#topics-sec">Sleep</a>
-          <a class="topic" href="#topics-sec">Stress and emotions</a>
-          <a class="topic" href="#topics-sec">Brain imaging</a>
-          <a class="topic" href="#topics-sec">Pain and the body</a>
-          <a class="topic" href="#topics-sec">Social behaviour</a>
-          <a class="topic" href="#topics-sec">Child development</a>
-          <a class="topic" href="#topics-sec">Health and medicine</a>
-          <a class="topic" href="#topics-sec">Decision-making</a>
-          <a class="topic" href="#topics-sec">Genetics and evolution</a>
-          <a class="topic" href="#topics-sec">Interviews</a>
-          <a class="topic" href="#topics-sec">Basics</a>
+  <!-- ======================= 4. HOW TO GET PUBLISHED ======================= -->
+  <section class="section" id="how-to-publish">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">How to get published</h2>
+        <p class="section-intro">From research project to published article in five steps.</p>
+      </div>
+
+      <ol class="steps stagger">
+        <li class="step">
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3>Read the guidelines</h3>
+          <p>Check the length, structure, tone and image rules for an article anyone can read.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3>Pick your story</h3>
+          <p>Choose the one finding from your research that non-experts will find most interesting.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3>Write it for everyone</h3>
+          <p>Explain your question, method and results without jargon, and add a short summary.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">4</span>
+          <h3>Submit your article</h3>
+          <p>Send your draft and a cover image through the submission form.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">5</span>
+          <h3>Get feedback and publish</h3>
+          <p>Our editors review it with you, then it goes live on <span class="wordmark"><span class="n">M</span><span class="y">a</span><span class="g">R</span><span class="n">B</span><span class="y">L</span><span class="g">e</span><span class="n">+</span></span>.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= 5. WRITE FOR US ======================= -->
+  <section class="section write" id="write">
+    <div class="container write-inner reveal">
+      <div>
+        <h2>Turn your research into something <span>everyone can read.</span></h2>
+        <p>Took part in MaRBLe, or another research project? Share it with us.</p>
+        <div class="button-row">
+          <a class="button button--light" href="#how-to-publish">Read our guidelines</a>
+          <a class="button button--outline-light" href="#how-to-publish">Submit an article</a>
+        </div>
+      </div>
+      <div class="write-picture">
+        <!-- Drawing of an open journal with a molecule -->
+        <svg viewBox="0 0 420 380" role="img" aria-label="Illustration of an open journal with a molecule diagram">
+          <ellipse cx="215" cy="352" rx="170" ry="14" fill="rgba(0,0,0,.22)"/>
+          <path d="M70 60 h40 v270 h-40 a22 22 0 0 1 0-44z" fill="#D9D4CA"/>
+          <rect x="70" y="40" width="40" height="270" rx="20" fill="#ECE9E3"/>
+          <rect x="100" y="58" width="270" height="282" fill="#D3CEC4"/>
+          <rect x="92" y="50" width="270" height="282" fill="#FBF9F4"/>
+          <circle cx="81" cy="318" r="22" fill="#CFC9BE"/>
+          <rect x="118" y="74" width="218" height="150" rx="4" fill="#E6E3EF"/>
+          <g stroke="#3A4072" stroke-width="5" stroke-linecap="round">
+            <line x1="132" y1="190" x2="186" y2="128"/><line x1="150" y1="210" x2="210" y2="148"/>
+            <line x1="160" y1="140" x2="200" y2="192"/><line x1="186" y1="128" x2="210" y2="148"/>
+            <line x1="140" y1="170" x2="196" y2="170"/>
+            <polyline points="250,100 280,90 306,104 306,134 280,148 252,136 250,100" fill="none"/>
+            <line x1="306" y1="134" x2="330" y2="148"/><line x1="252" y1="136" x2="232" y2="168"/>
+            <line x1="232" y1="168" x2="262" y2="196"/><line x1="262" y1="196" x2="296" y2="186"/>
+          </g>
+          <g>
+            <circle cx="186" cy="128" r="11" fill="#D09A2E"/><circle cx="210" cy="148" r="10" fill="#2C3059"/>
+            <circle cx="160" cy="140" r="9" fill="#7D9CC9"/><circle cx="132" cy="190" r="9" fill="#D09A2E"/>
+            <circle cx="150" cy="210" r="10" fill="#486350"/><circle cx="200" cy="192" r="9" fill="#7D9CC9"/>
+            <circle cx="196" cy="170" r="8" fill="#A58BC2"/><circle cx="140" cy="170" r="8" fill="#2C3059"/>
+            <circle cx="250" cy="100" r="10" fill="#7D9CC9"/><circle cx="280" cy="90" r="10" fill="#A58BC2"/>
+            <circle cx="306" cy="104" r="10" fill="#7D9CC9"/><circle cx="306" cy="134" r="11" fill="#2C3059"/>
+            <circle cx="280" cy="148" r="10" fill="#7D9CC9"/><circle cx="252" cy="136" r="10" fill="#D09A2E"/>
+            <circle cx="330" cy="148" r="9" fill="#D09A2E"/><circle cx="232" cy="168" r="10" fill="#486350"/>
+            <circle cx="262" cy="196" r="10" fill="#A58BC2"/><circle cx="296" cy="186" r="10" fill="#D09A2E"/>
+          </g>
+          <g fill="#CFCABF">
+            <rect x="118" y="244" width="64" height="6" rx="3"/><rect x="190" y="244" width="70" height="6" rx="3"/><rect x="268" y="244" width="68" height="6" rx="3"/>
+            <rect x="118" y="260" width="120" height="6" rx="3"/><rect x="246" y="260" width="90" height="6" rx="3"/>
+            <rect x="118" y="276" width="40" height="6" rx="3"/><rect x="166" y="276" width="110" height="6" rx="3"/><rect x="284" y="276" width="52" height="6" rx="3"/>
+            <rect x="118" y="292" width="150" height="6" rx="3"/><rect x="276" y="292" width="60" height="6" rx="3"/>
+            <rect x="118" y="308" width="80" height="6" rx="3"/><rect x="206" y="308" width="56" height="6" rx="3"/>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <div class="brand">MaRBLe+</div>
-        <p style="max-width:300px;margin:10px 0 0">A Maastricht University student science journal.</p>
+<!-- ======================= 6. FOOTER ======================= -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-about">
+        <div class="brand wordmark"><span class="n">M</span><span class="y">a</span><span class="g">R</span><span class="n">B</span><span class="y">L</span><span class="g">e</span><span class="n">+</span></div>
+        <p>A Maastricht University student science journal.</p>
         <div class="socials">
-          <a href="#contact" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2.3h7l4.8 6.4 5.4-6.4zm-1.2 17.4h1.9L7.1 4.2H5.1l11.9 15.5z"/></svg></a>
-          <a href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
-          <a href="#contact" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.8v4h2.3V22.4h4.9V12.5h3.3l.4-4H14z"/></svg></a>
+          <a href="#contact" aria-label="MaRBLe+ on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2.3h7l4.8 6.4 5.4-6.4zm-1.2 17.4h1.9L7.1 4.2H5.1l11.9 15.5z"/></svg></a>
+          <a href="#contact" aria-label="MaRBLe+ on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+          <a href="#contact" aria-label="MaRBLe+ on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.8v4h2.3V22.4h4.9V12.5h3.3l.4-4H14z"/></svg></a>
         </div>
+        <img class="footer-university" src="img/um-logo.png" alt="Maastricht University">
       </div>
-      <div><h4>Read</h4><ul><li><a href="#articles">All articles</a></li><li><a href="#articles">Topics</a></li></ul></div>
-      <div><h4>Write</h4><ul><li><a href="#guidelines">Guidelines</a></li><li><a href="#guidelines">Submit an article</a></li></ul></div>
-      <div><h4>Journal</h4><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div>
+        <h4>Read</h4>
+        <ul><li><a href="#articles">All articles</a></li><li><a href="#articles">Topics</a></li></ul>
+      </div>
+      <div>
+        <h4>Write</h4>
+        <ul><li><a href="#how-to-publish">Guidelines</a></li><li><a href="#how-to-publish">Submit an article</a></li></ul>
+      </div>
+      <div>
+        <h4>Journal</h4>
+        <ul><li><a href="#write">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
     </div>
-    <div class="foot-bottom"><span>&copy; 2026 MaRBLe+</span><span>Maastricht University</span></div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MaRBLe+</span>
+      <span>A Maastricht University student science journal</span>
+    </div>
   </div>
 </footer>
 
