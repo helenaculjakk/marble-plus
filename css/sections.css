@@ -78,20 +78,25 @@
 
 
 /* ---------- 2. Hero: the welcome area at the very top ----------
-   Everything centred: small logo mark, two-line title,
-   one sentence, two buttons, and the university logo below. */
+   Everything centred: a row with both logos, two-line title,
+   one sentence, and two buttons. */
 .hero {
   padding-top: clamp(40px, 7vw, 88px);
   padding-bottom: clamp(56px, 8vw, 104px);
   text-align: center;
 }
 
-/* The small logo above the title (no circle, just the mark) */
-.hero-mark {
-  height: clamp(56px, 7vw, 76px);
-  width: auto;
-  margin: 0 auto 26px;
+/* The row above the title: MaRBLe+ logo, a thin line, the university logo */
+.hero-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 30px;
 }
+.hero-mark { height: clamp(44px, 5vw, 56px); width: auto; }
+.hero-logos-divider { width: 1px; height: 36px; background: var(--line); }
+.hero-university { height: clamp(22px, 2.4vw, 28px); width: auto; }
 
 .hero h1 {
   /* Sized so that each of the two lines fits on one row */
@@ -112,24 +117,15 @@
   color: var(--text-muted);
 }
 
-/* Maastricht University logo, small and quiet under the buttons */
-.hero-university {
-  height: 26px;
-  width: auto;
-  margin: clamp(40px, 6vw, 64px) auto 0;
-  opacity: .85;
-}
-
 /* When the page opens, the hero parts rise in one after another,
-   and the logo mark settles in with a small bounce */
-.hero h1, .hero-lead, .hero .button-row, .hero-university {
+   and the logo row settles in with a small bounce */
+.hero h1, .hero-lead, .hero .button-row {
   animation: rise-in .9s var(--ease) both;
 }
-.hero-mark         { animation: pop-in .8s var(--spring) both; }
+.hero-logos        { animation: pop-in .8s var(--spring) both; }
 .hero h1           { animation-delay: .1s; }
 .hero-lead         { animation-delay: .2s; }
 .hero .button-row  { animation-delay: .3s; }
-.hero-university   { animation-delay: .45s; }
 
 
 /* ---------- 3. Articles ---------- */
@@ -371,7 +367,6 @@
   .nav-links.is-open > *:nth-child(5) { transition-delay: .2s; }
   .nav-links .button { margin-top: 28px; min-height: 48px; font-size: 17px; }
 
-  .hero-university { height: 22px; }
   .hero .button-row { flex-direction: column; align-items: stretch; max-width: 340px; margin: 0 auto; }
 
   .footer-columns { grid-template-columns: 1fr 1fr; }

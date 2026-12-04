@@ -13,17 +13,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 
   <!-- Styles, in this order: colours/fonts, basics, small pieces, page sections.
-       The "?v=5" at the end makes browsers load the newest version.
+       The "?v=6" at the end makes browsers load the newest version.
        After changing a CSS or JS file, raise the number (v=4, v=5...). -->
-  <link rel="stylesheet" href="css/theme.css?v=5">
-  <link rel="stylesheet" href="css/base.css?v=5">
-  <link rel="stylesheet" href="css/components.css?v=5">
-  <link rel="stylesheet" href="css/sections.css?v=5">
+  <link rel="stylesheet" href="css/theme.css?v=6">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/components.css?v=6">
+  <link rel="stylesheet" href="css/sections.css?v=6">
 
   <!-- Scripts ("defer" = run after the page has loaded) -->
-  <script src="js/menu.js?v=5" defer></script>
-  <script src="js/topics.js?v=5" defer></script>
-  <script src="js/animations.js?v=5" defer></script>
+  <script src="js/menu.js?v=6" defer></script>
+  <script src="js/topics.js?v=6" defer></script>
+  <script src="js/animations.js?v=6" defer></script>
 </head>
 <body>
 
@@ -54,15 +54,18 @@
   <!-- ======================= 2. HERO ======================= -->
   <section class="hero">
     <div class="container">
-      <!-- Small MaRBLe+ logo mark above the title -->
-      <img class="hero-mark" src="img/logo-head.png" alt="MaRBLe+ logo">
+      <!-- One row above the title: small MaRBLe+ logo | Maastricht University logo -->
+      <div class="hero-logos">
+        <img class="hero-mark" src="img/logo-head.png" alt="MaRBLe+ logo">
+        <span class="hero-logos-divider" aria-hidden="true"></span>
+        <img class="hero-university" src="img/um-logo.png" alt="Maastricht University">
+      </div>
       <h1><span class="line">Real student research,</span> <span class="line highlight">made simple.</span></h1>
       <p class="hero-lead"><span class="wordmark"><span class="n">M</span><span class="y">a</span><span class="g">R</span><span class="n">B</span><span class="y">L</span><span class="g">e</span><span class="n">+</span></span> publishes research by Maastricht University students, rewritten in clear, everyday language so anyone can follow the science.</p>
       <div class="button-row">
         <a class="button" href="#articles">Read the latest articles</a>
         <a class="button button--secondary" href="#how-to-publish">How to submit</a>
       </div>
-      <img class="hero-university" src="img/um-logo.png" alt="Maastricht University">
     </div>
   </section>
 
